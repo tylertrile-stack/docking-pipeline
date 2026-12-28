@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  autogroup:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.13']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Group the example names
+        run: python autogroup.py example_names.txt out.csv 80
+
+      - name: Compare against the recorded output
+        run: diff -u expected_output.csv out.csv
+
+      - name: A higher threshold must not produce fewer groups
+        run: |
+          python autogroup.py example_names.txt loose.csv 70
+          python autogroup.py example_names.txt tight.csv 95
+          loose=$(tail -n +2 loose.csv | cut -d, -f1 | sort -u | wc -l)
+          tight=$(tail -n +2 tight.csv | cut -d, -f1 | sort -u | wc -l)
+          echo "threshold 70 -> $loose groups; threshold 95 -> $tight groups"
+          test "$tight" -ge "$loose"
