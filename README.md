@@ -1,10 +1,10 @@
 # Docking pipeline
 
-**A day of reading several hundred structures in ChemDraw, down to one CSV.**
+**A day of reading several hundred structures in ChemDraw, down to one CSV.** 
 
-Scripts from my first virtual screening campaign against fatty acid synthase, September 2025 to May 2026. The lab had ChemDraw, Open Babel and AutoDock Vina. No Schrödinger, no RDKit, no way to install packages.
+Scripts from my first virtual screening campaign against fatty acid synthase, September 2025 to May 2026. The lab uses ChemDraw, Open Babel and AutoDock Vina.
 
-This is what grouping compounds by chemical similarity looks like when you cannot compute chemical similarity.
+This is what grouping compounds by chemical similarity looks like when you cannot compute chemical similarity, basically simple fingerprint similarities. 
 
 ## The workaround
 
@@ -31,7 +31,7 @@ GroupID,Representative,Member,Similarity
 2,2-aminopyridine,2-aminopyridine,100.0
 ```
 
-The bromo compound reads 77.78 against a threshold of 80 — the fourth failure above, in the wild.
+The bromo compound reads 77.78 against a threshold of 80 — the fourth failure above, in the wild. Thresholds are adjustable. 
 
 ## Contents
 
