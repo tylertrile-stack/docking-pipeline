@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: >-
+  Docking pipeline: grouping compounds by name similarity without a
+  cheminformatics stack
+message: If you use these scripts, please cite them as below.
+type: software
+authors:
+  - family-names: Le
+    given-names: Tri
+    affiliation: Union College, Schenectady, NY
+repository-code: https://github.com/tylertrile-stack/docking-pipeline
+abstract: >-
+  Standard-library scripts for sorting virtual screening hits when no
+  cheminformatics library is available. Compound names exported from ChemDraw
+  stand in for structures, and edit distance stands in for structural
+  similarity. Written for a fatty acid synthase screening campaign,
+  2025 to 2026.
+keywords:
+  - virtual screening
+  - molecular docking
+  - cheminformatics
+  - AutoDock Vina
+  - fatty acid synthase
+license: MIT
+date-released: '2026-12-28'
